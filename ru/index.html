@@ -78,7 +78,7 @@
             flex-wrap: wrap;
             align-items: center;
         }
-        nav a { color: #fff; text-decoration: underline; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        nav a { color: #fff; text-decoration: underline; font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 8px 6px; }
         .wa-link { font-weight: 800; font-size: 18px; }
         .hero {
             display: grid;
@@ -101,7 +101,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0;
-            background-color: #a855f7;
+            background-color: #8b2fc9;
             color: #ffffff;
             text-decoration: none;
             font-weight: 700;
@@ -175,7 +175,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0;
-            background-color: #00b67a;
+            background-color: #008256;
             color: #ffffff;
             text-decoration: none;
             font-weight: 700;
@@ -314,7 +314,7 @@
         .footer-seo-links h3 { font-size: 20px; margin-bottom: 12px; color: #4b0082; }
         .footer-seo-links ul { list-style: disc; padding-left: 20px; }
         .footer-seo-links li { margin-bottom: 8px; }
-        .footer-seo-links a { color: #4a90e2; text-decoration: none; transition: color 0.3s ease; }
+        .footer-seo-links a { color: #1d4ed8; display: inline-block; padding: 6px 0; text-decoration: none; transition: color 0.3s ease; }
         .footer-seo-links a:hover { color: #357abd; }
         .color-change { animation: colorShift 4s infinite; }
         @keyframes colorShift {
@@ -683,6 +683,7 @@
       }
     }
   </style>
+  <style id="a11y-touch-css">.seo-list a { display: inline-block; padding: 6px 0; }</style>
 </head>
 <body>
 
@@ -775,9 +776,9 @@
             <a href="/ru/reklam.html">
                 <img src="/images/30-siyah-small.webp"
                      srcset="/images/30-siyah-small.webp 200w, /images/30-siyah.webp 400w"
-                     sizes="(max-width: 480px) 200px, 400px"
+                     sizes="(max-width: 768px) 90vw, 400px"
                      alt="Чёрная краска для одежды – 10 грамм порошковая краска"
-                     loading="eager" decoding="async" width="400" height="400">
+                     loading="eager" fetchpriority="high" decoding="async" width="400" height="400">
             </a>
         </section>
 
@@ -833,7 +834,7 @@
             <a href="/ru/catalog-1kg">
                 <img src="/1kg-paketler-small.webp"
                      srcset="/1kg-paketler-small.webp 200w, /1kg-paketler.webp 400w"
-                     sizes="(max-width: 480px) 200px, 400px"
+                     sizes="(max-width: 768px) 90vw, 400px"
                      alt="Выгодные пакеты Viktoria 1 килограмм – порошковая краска"
                      loading="lazy" decoding="async" width="400" height="400">
             </a>
@@ -852,7 +853,7 @@
             <div class="card sprey-card">
                 <img src="/images/sprey-small.webp"
                      srcset="/images/sprey-small.webp 200w, /images/sprey.webp 400w"
-                     sizes="(max-width: 480px) 200px, 400px"
+                     sizes="(max-width: 768px) 90vw, 400px"
                      alt="Viktoria спрей-краска для одежды — для денима и обуви"
                      loading="lazy" decoding="async" width="400" height="400">
                 <div class="sprey-info">
@@ -993,11 +994,11 @@
             📧 <a href="mailto:info@viktoria-az.store" style="color:#4b0082; font-weight:600; text-decoration:underline;">info&#64;viktoria&#45;az&#46;store</a>
         </p>
         <p style="text-align:center;font-weight:bold;">Оставьте e-mail для получения скидок и новых цветов 👇</p>
-        <iframe width="540" height="405" src="https://756cf6d5.sibforms.com/serve/MUIFALmT1DEa2StwprdNoVvtrBQJULIywOvFa7Uz-eblVof3RNRAU5hssHUpJUC6d-khuaTS-Xg87z_3TQ0UtZsad-8nQEKbYg-9w9QaexUJHps5h88Ms4BdzLjXAL0nxp5Kb_YR6ns6sY4fq6fipcn3GHmaM7ECsfc-eQjKMOyDmPyMxpMhiQ7ibzJnogJITLkkyKP1iE_pYonvIg==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
+        <iframe loading="lazy" title="Форма подписки на акции и скидки" width="540" height="405" src="https://756cf6d5.sibforms.com/serve/MUIFALmT1DEa2StwprdNoVvtrBQJULIywOvFa7Uz-eblVof3RNRAU5hssHUpJUC6d-khuaTS-Xg87z_3TQ0UtZsad-8nQEKbYg-9w9QaexUJHps5h88Ms4BdzLjXAL0nxp5Kb_YR6ns6sY4fq6fipcn3GHmaM7ECsfc-eQjKMOyDmPyMxpMhiQ7ibzJnogJITLkkyKP1iE_pYonvIg==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
         <p style="text-align:center; font-size:13px; color:#555; padding-bottom:16px;">&copy; 2026 Viktoria Краска для одежды. Все права защищены.</p>
     </footer>
 
-    <audio id="bgMusic" loop preload="auto">
+    <audio id="bgMusic" loop preload="none">
         <source src="/music/musiqi.mpeg" type="audio/mpeg">
     </audio>
     <button id="muteBtn" onclick="toggleMute()" title="Вкл/Выкл музыку" aria-label="Вкл/Выкл музыку"

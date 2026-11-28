@@ -78,7 +78,7 @@
             flex-wrap: wrap;
             align-items: center;
         }
-        nav a { color: #fff; text-decoration: underline; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        nav a { color: #fff; text-decoration: underline; font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 8px 6px; }
         .wa-link { font-weight: 800; font-size: 18px; }
         .hero {
             display: grid;
@@ -101,7 +101,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0;
-            background-color: #a855f7;
+            background-color: #8b2fc9;
             color: #ffffff;
             text-decoration: none;
             font-weight: 700;
@@ -175,7 +175,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0;
-            background-color: #00b67a;
+            background-color: #008256;
             color: #ffffff;
             text-decoration: none;
             font-weight: 700;
@@ -323,7 +323,7 @@
         .footer-seo-links h3 { font-size: 20px; margin-bottom: 12px; color: #4b0082; }
         .footer-seo-links ul { list-style: disc; padding-left: 20px; }
         .footer-seo-links li { margin-bottom: 8px; }
-        .footer-seo-links a { color: #4a90e2; text-decoration: none; transition: color 0.3s ease; }
+        .footer-seo-links a { color: #1d4ed8; display: inline-block; padding: 6px 0; text-decoration: none; transition: color 0.3s ease; }
         .footer-seo-links a:hover { color: #357abd; }
         .color-change { animation: colorShift 4s infinite; }
         @keyframes colorShift {
@@ -692,6 +692,7 @@
       }
     }
   </style>
+  <style id="a11y-touch-css">.seo-list a { display: inline-block; padding: 6px 0; }</style>
 </head>
 <body>
 
@@ -784,9 +785,9 @@
             <a href="reklam.html">
                 <img src="images/30-siyah-small.webp"
                      srcset="images/30-siyah-small.webp 200w, images/30-siyah.webp 400w"
-                     sizes="(max-width: 480px) 200px, 400px"
+                     sizes="(max-width: 768px) 90vw, 400px"
                      alt="Qara paltar boyası – 10 qram toz boya"
-                     loading="eager" decoding="async" width="400" height="400">
+                     loading="eager" fetchpriority="high" decoding="async" width="400" height="400">
             </a>
         </section>
 
@@ -842,7 +843,7 @@
             <a href="catalog-1kg">
                 <img src="1kg-paketler-small.webp"
                      srcset="1kg-paketler-small.webp 200w, 1kg-paketler.webp 400w"
-                     sizes="(max-width: 480px) 200px, 400px"
+                     sizes="(max-width: 768px) 90vw, 400px"
                      alt="Sərfəli Viktoria 1 kiloqram paketlər – toz boya"
                      loading="lazy" decoding="async" width="400" height="400">
             </a>
@@ -861,7 +862,7 @@
             <div class="card sprey-card">
                 <img src="images/sprey-small.webp"
                      srcset="images/sprey-small.webp 200w, images/sprey.webp 400w"
-                     sizes="(max-width: 480px) 200px, 400px"
+                     sizes="(max-width: 768px) 90vw, 400px"
                      alt="Viktoria sprey paltar boyası - denim və ayaqqabı üçün"
                      loading="lazy" decoding="async" width="400" height="400">
                 <div class="sprey-info">
@@ -1002,11 +1003,11 @@
             📧 <a href="mailto:info@viktoria-az.store" style="color:#4b0082; font-weight:600; text-decoration:underline;">info&#64;viktoria&#45;az&#46;store</a>
         </p>
         <p style="text-align:center;font-weight:bold;">Endirimlər və yeni rənglər üçün e-mail burax 👇</p>
-        <iframe width="540" height="405" src="https://756cf6d5.sibforms.com/serve/MUIFACzOYbJOKv86u1fThZfhxRowjTbyQPguT1jF2fYhh7XAqUPP8OH3dQqFaL91WU3E2G6MkoA47dAeTTO5V7IgqfEicboNYxv43ognTak1PeF_wZcdfWP2hUmwtqp7m25GEu2HUS4_Y-_ULhtoGBeX2OSlSzRvH8KWTyOdEK7NCkNo7hgvKGqIzB6pcm_5WPFbJ6bYNGxB6NUMWA==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
+        <iframe loading="lazy" title="Kampaniya və endirimlər üçün e-mail abunəlik formu" width="540" height="405" src="https://756cf6d5.sibforms.com/serve/MUIFACzOYbJOKv86u1fThZfhxRowjTbyQPguT1jF2fYhh7XAqUPP8OH3dQqFaL91WU3E2G6MkoA47dAeTTO5V7IgqfEicboNYxv43ognTak1PeF_wZcdfWP2hUmwtqp7m25GEu2HUS4_Y-_ULhtoGBeX2OSlSzRvH8KWTyOdEK7NCkNo7hgvKGqIzB6pcm_5WPFbJ6bYNGxB6NUMWA==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
         <p style="text-align:center; font-size:13px; color:#555; padding-bottom:16px;">&copy; 2026 Viktoria Paltar Boyaları. Bütün hüquqlar qorunur.</p>
     </footer>
 
-    <audio id="bgMusic" loop preload="auto">
+    <audio id="bgMusic" loop preload="none">
         <source src="/music/musiqi.mpeg" type="audio/mpeg">
     </audio>
     <button id="muteBtn" onclick="toggleMute()" title="Musiqini aç/bağla" aria-label="Musiqini aç/bağla"
