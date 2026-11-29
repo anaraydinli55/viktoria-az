@@ -55,16 +55,18 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
 
-    header { background: var(--purple); padding: 15px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.1); }
-    nav { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .logo { color: #fff; font-family: 'DM Serif Display', serif; font-size: 22px; text-decoration: none; }
-    .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; margin-left: 15px; font-size: 14px; transition: 0.3s; }
-    .nav-links a:hover { color: #fff; }
+    header { background: var(--purple); padding: 8px 16px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 16px rgba(0,0,0,0.18); }
+    nav { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 13px; padding: 5px 10px; border-radius: 8px; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+    nav a:hover { background: rgba(255,255,255,0.12); color: #fff; }
 
-    .hero { background: var(--white); padding: 60px 20px; text-align: center; border-bottom: 1px solid #eee; }
-    .container { max-width: 850px; margin: -50px auto 100px; padding: 0 20px; }
+    .hero { background: var(--white); padding: 24px 20px 20px; text-align: center; border-bottom: 1px solid #eee; }
+    .hero h1 { margin-bottom: 12px; }
+    .hero p.intro { margin-bottom: 0; text-align: center; }
+    .container { max-width: 850px; margin: 20px auto 60px; padding: 0 20px; }
 
-    .main-content { background: var(--white); padding: 50px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .main-content { background: var(--white); padding: 34px 38px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .main-content > h2:first-child { margin-top: 0; }
     
     h1 { font-family: 'DM Serif Display', serif; font-size: clamp(30px, 6vw, 42px); color: var(--purple); margin-bottom: 20px; line-height: 1.2; }
     h2 { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--purple-dark); margin: 45px 0 20px; border-bottom: 2px solid var(--purple-light); padding-bottom: 10px; }
@@ -95,9 +97,10 @@
     .footer { text-align: center; padding: 50px 20px; color: var(--text-muted); font-size: 14px; }
 
     @media (max-width: 768px) {
-      .main-content { padding: 30px 20px; }
+      .hero { padding: 18px 16px 16px; }
+      .container { margin: 14px auto 48px; padding: 0 14px; }
+      .main-content { padding: 24px 18px; }
       .stats-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -125,18 +128,15 @@
 
 <header>
   <nav>
-    <a href="/" class="logo">Viktoria AZ</a>
-    <div class="nav-links">
-      <a href="/">Ana Səhifə</a>
-      <a href="/catalog">Məhsullar</a>
-      <a href="/boyama-qaydalari.html">Təlimatlar</a>
-      <a href="https://wa.me/994554828424">Dəstək</a>
-    </div>
+    <a href="/">Ana səhifə</a>
+    <a href="/catalog">Kataloq</a>
+    <a href="/boyama-qaydalari.html">Boyama qaydaları</a>
+    <a href="https://wa.me/994554828424?text=Salam%20Viktoria%20paltar%20boyas%C4%B1%20sifar%C4%B1%C5%9F%20etm%C9%99k%20ist%C9%99yir%C9%99m">WhatsApp</a>
   </nav>
 </header>
 
 <section class="hero">
-  <div class="container" style="margin-top: 0;">
+  <div class="container" style="margin: 0 auto;">
     <h1>Viktoria Paltar Boyasının Qalıcılığı: Peşəkar Bələdçi</h1>
     <p class="intro">Sevdiyiniz geyimlərin rəngini illərlə qorumaq artıq xəyal deyil. 2026-cı ilin ən son tekstil texnologiyaları və Viktoria AZ təcrübəsi ilə tanış olun.</p>
   </div>
