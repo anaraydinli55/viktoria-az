@@ -1,14 +1,29 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NPCVKXZT"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  (function(){
+    var gtmLoaded = false;
+    function loadGTM(){
+      if(gtmLoaded) return;
+      gtmLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NPCVKXZT';
+      document.head.appendChild(s);
+    }
+    ['scroll','mousemove','touchstart','keydown','click'].forEach(function(ev){
+      window.addEventListener(ev, loadGTM, {once:true, passive:true});
+    });
+    window.addEventListener('load', function(){ setTimeout(loadGTM, 3500); }, {once:true});
+  })();
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="image" href="images/30-siyah-800.webp" imagesrcset="images/30-siyah.webp 400w, images/30-siyah-800.webp 800w" imagesizes="(max-width: 768px) 92vw, 520px" fetchpriority="high">
     <title>Viktoria Paltar Boyaları | 60 Rəng | WhatsApp Sifariş</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
@@ -334,12 +349,7 @@
     }
         .footer-seo-links a { color: #1d4ed8; display: inline-block; padding: 6px 0; text-decoration: none; transition: color 0.3s ease; }
         .footer-seo-links a:hover { color: #357abd; }
-        .color-change { animation: colorShift 4s infinite; }
-        @keyframes colorShift {
-            0%   { color: #0044cc; }
-            50%  { color: #b30000; }
-            100% { color: #006600; }
-        }
+        .color-change { background: linear-gradient(90deg, #0044cc, #b30000, #006600); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .blink-text { animation: textBlink 1.5s infinite; }
         @keyframes textBlink {
             0%   { opacity: 1; }
@@ -388,15 +398,24 @@
             padding: 14px;
             border-radius: 50%;
             box-shadow: 0 4px 20px rgba(37,211,102,0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
+        }
+        .whatsapp-float::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: rgba(37,211,102,0.45);
+            z-index: -1;
             animation: waPulse 2.5s ease-in-out infinite;
         }
-        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); animation: none; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float:hover::before { animation: none; opacity: 0; }
         .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; display: block; }
         .whatsapp-float span { display: none; }
         @keyframes waPulse {
-            0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
-            50%       { box-shadow: 0 4px 32px rgba(37,211,102,0.75); }
+            0%, 100% { transform: scale(1); opacity: 0.75; }
+            50%      { transform: scale(1.3); opacity: 0; }
         }
         .use-cases-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; margin-top: 14px; }
         .use-case-item { background: #fff; border: 2px solid #d0a3ff; border-radius: 10px; padding: 16px 14px; text-align: center; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
@@ -763,10 +782,12 @@
                                     stroke-width: 3px;
                                     stroke-dasharray: 3000;
                                     stroke-dashoffset: 3000;
-                                    animation: drawText 5s ease-in-out infinite;
+                                    animation: drawText 1.8s ease-out forwards;
                                 }
                                 @keyframes drawText {
                                     0%   { stroke-dashoffset: 3000; }
+                                    100% { stroke-dashoffset: 0; }
+                                }
                                     50%  { stroke-dashoffset: 0; }
                                     100% { stroke-dashoffset: 3000; }
                                 }
@@ -793,8 +814,8 @@
             </div>
             <a href="reklam.html">
                 <img src="images/30-siyah-800.webp"
-                     srcset="images/30-siyah-small.webp 200w, images/30-siyah.webp 400w, images/30-siyah-800.webp 800w"
-                     sizes="(max-width: 768px) 90vw, 400px"
+                     srcset="images/30-siyah.webp 400w, images/30-siyah-800.webp 800w"
+                     sizes="(max-width: 768px) 92vw, 520px"
                      alt="Qara paltar boyası – 10 qram toz boya"
                      loading="eager" fetchpriority="high" decoding="async" width="800" height="456">
             </a>
@@ -850,11 +871,9 @@
                 </div>
             </div>
             <a href="catalog-1kg">
-                <img src="1kg-paketler-small.webp"
-                     srcset="1kg-paketler-small.webp 200w, 1kg-paketler.webp 400w"
-                     sizes="(max-width: 768px) 90vw, 400px"
+                <img src="1kg-paketler.webp"
                      alt="Sərfəli Viktoria 1 kiloqram paketlər – toz boya"
-                     loading="lazy" decoding="async" width="400" height="400">
+                     loading="lazy" decoding="async" width="1048" height="690">
             </a>
         </section>
 
