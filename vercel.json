@@ -15,6 +15,11 @@
       "source": "/ru/kataloq",
       "destination": "/ru/products",
       "permanent": true
+    },
+    {
+      "source": "/qara-paltar-boyasi-viktoria.html",
+      "destination": "/qara-paltar-boyasi-viktoria",
+      "permanent": true
     }
   ],
   "headers": [
