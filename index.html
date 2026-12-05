@@ -106,7 +106,7 @@
         .hero img { max-width: 420px; width: 100%; margin: auto; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
         .hero p { margin: 0; padding: 0; }
         @media (min-width: 768px) { .hero { grid-template-columns: 1fr 1fr; text-align: left; } }
-        .hero-title { width: 100%; overflow: hidden; }
+        .hero-title { width: 100%; overflow: visible; margin-bottom: 8px; }
         .hero-title svg { display: block; width: 100%; height: auto; }
         h1 { font-size: clamp(24px,4vw,36px); color: #4b0082; margin-bottom: 10px; }
         h2, h3 { color: #4b0082; }
@@ -349,7 +349,8 @@
     }
         .footer-seo-links a { color: #1d4ed8; display: inline-block; padding: 6px 0; text-decoration: none; transition: color 0.3s ease; }
         .footer-seo-links a:hover { color: #357abd; }
-        .color-change { background: linear-gradient(90deg, #0044cc, #b30000, #006600); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .color-change { display: inline-block; background: linear-gradient(90deg, #0044cc, #b30000, #006600, #7c3aed, #0044cc); background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: colorFlow 4s linear infinite; }
+        @keyframes colorFlow { 0% { background-position: 0% center; } 100% { background-position: 250% center; } }
         .blink-text { animation: textBlink 1.5s infinite; }
         @keyframes textBlink {
             0%   { opacity: 1; }
@@ -840,7 +841,7 @@
             <div>
                 <h1 class="visually-hidden">Viktoria Paltar Boyaları</h1>
                 <div class="hero-title" aria-hidden="true">
-                    <svg viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 1000 158" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <style>
                                 .svg-text {
@@ -852,14 +853,17 @@
                                     stroke-width: 3px;
                                     stroke-dasharray: 3000;
                                     stroke-dashoffset: 3000;
-                                    animation: drawText 1.8s ease-out forwards;
+                                    animation: drawText 4s ease-in-out infinite, svgBlink 2s ease-in-out infinite;
                                 }
                                 @keyframes drawText {
                                     0%   { stroke-dashoffset: 3000; }
-                                    100% { stroke-dashoffset: 0; }
-                                }
-                                    50%  { stroke-dashoffset: 0; }
+                                    45%  { stroke-dashoffset: 0; }
+                                    80%  { stroke-dashoffset: 0; }
                                     100% { stroke-dashoffset: 3000; }
+                                }
+                                @keyframes svgBlink {
+                                    0%, 100% { opacity: 1; }
+                                    50%      { opacity: 0.45; }
                                 }
                             </style>
                         </defs>
