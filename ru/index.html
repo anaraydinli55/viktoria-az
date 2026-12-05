@@ -687,6 +687,74 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
   </style>
   <style id="a11y-touch-css">.seo-list a { display: inline-block; padding: 6px 0; }</style>
+  <style id="mobile-header-compact">
+    @media (max-width: 768px) {
+      .lang-switcher {
+        padding: 5px 10px;
+        gap: 8px;
+      }
+      .lang-switcher a {
+        font-size: 12px;
+        padding: 3px 10px;
+      }
+      header {
+        padding: 8px 10px 10px;
+      }
+      header nav {
+        justify-content: flex-start;
+        gap: 7px 6px;
+      }
+      header nav a {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-decoration: none;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+        padding: 6px 9px;
+        border-radius: 8px;
+        background: rgba(37, 211, 102, 0.18);
+        border: 1px solid rgba(37, 211, 102, 0.45);
+      }
+      header nav a.wa-link {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      header nav a:nth-child(1) { order: 1; flex: 1 1 0; }
+      header nav a:nth-child(2) { order: 2; flex: 1 1 0; }
+      header nav a:nth-child(5) {
+        order: 3;
+        flex: 0 0 auto;
+      }
+      header nav::after {
+        content: "";
+        flex-basis: 100%;
+        height: 0;
+        order: 4;
+      }
+      header nav a:nth-child(3) { order: 5; flex: 1 1 0; }
+      header nav a:nth-child(4) {
+        order: 6;
+        flex: 0 0 auto;
+      }
+      .btn-neon-wrap {
+        padding: 8px 0 2px;
+        gap: 4px;
+      }
+      .btn-neon-container {
+        height: 44px;
+      }
+      .btn-neon-sticky {
+        font-size: 12px;
+        line-height: 1.2;
+        padding: 0 8px;
+        box-sizing: border-box;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
 
