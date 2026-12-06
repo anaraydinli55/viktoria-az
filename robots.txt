@@ -104,6 +104,13 @@ Allow: /
 User-agent: YouBot
 Allow: /
 
+# Epochal
+User-agent: Epochal-Search
+Allow: /
+
+User-agent: Epochal-User
+Allow: /
+
 # Sitemap
 Sitemap: https://viktoria-az.store/sitemap.xml
 
