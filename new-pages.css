@@ -1,0 +1,28 @@
+:root{--bg:#f8fafc;--card:#fff;--ink:#0f172a;--muted:#475569;--brand:#111827;--accent:#2563eb;--wa:#16a34a;--border:#e2e8f0;--soft:#eff6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header{background:#fff;border-bottom:1px solid var(--border);padding:12px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.9rem;font-weight:600}
+.nav-links a{color:var(--muted)}
+.lang{display:flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;font-size:.8rem}
+.lang a{padding:4px 9px;color:var(--ink);background:#fff}.lang a.active{background:var(--brand);color:#fff}
+main{padding:34px 0 48px}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:14px}
+h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.22;margin-bottom:14px}
+h2{font-size:1.3rem;margin:26px 0 10px}
+p{margin-bottom:14px;color:#1e293b}
+ul,ol{margin:0 0 16px 20px;color:#1e293b}
+li{margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin:20px 0}
+.note{background:var(--soft);border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:18px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);margin:16px 0;font-size:.94rem}
+th,td{padding:11px 13px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#f1f5f9;font-weight:700}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff !important;font-weight:700;padding:12px 20px;border-radius:10px;margin-top:8px;text-decoration:none !important}
+.cta:hover{opacity:.92}
+footer{background:#0f172a;color:#cbd5e1;padding:26px 0;font-size:.88rem;text-align:center}
+footer a{color:#93c5fd}
