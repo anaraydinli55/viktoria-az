@@ -19,6 +19,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="canonical" href="https://viktoria-az.store/ru/catalog">
   <link rel="alternate" hreflang="az" href="https://viktoria-az.store/catalog">
   <link rel="alternate" hreflang="ru" href="https://viktoria-az.store/ru/catalog">
+  <link rel="alternate" hreflang="en" href="https://viktoria-az.store/en/catalog/">
   <link rel="alternate" hreflang="x-default" href="https://viktoria-az.store/catalog">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -29,13 +30,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   body { font-family: 'DM Sans', system-ui, sans-serif; background:#f3f0f8; margin:0; padding:0; color:#1a1a2e; }
 
   /* LANG SWITCHER */
-  .lang-switcher { display:flex; justify-content:center; align-items:center; gap:10px; padding:7px 16px; background:#3a0068; }
-  .lang-switcher a { color:#ccc; text-decoration:none; font-size:13px; font-weight:600; padding:4px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.3); transition:background 0.2s, color 0.2s; }
+  .lang-switcher { display:flex; justify-content:center; align-items:center; gap:10px; padding:4px 10px; background:#3a0068; }
+  .lang-switcher a { color:#ccc; text-decoration:none; font-size:13px; font-weight:600; padding:2px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.3); transition:background 0.2s, color 0.2s; }
   .lang-switcher a:hover { background:rgba(255,255,255,0.15); color:#fff; }
   .lang-switcher a.active { background:#fff; color:#4b0082; font-weight:700; border-color:#fff; }
 
   /* HEADER */
-  header { background:#4b0082; padding:8px 16px; position:sticky; top:0; z-index:100; box-shadow:0 2px 16px rgba(0,0,0,0.18); }
+  header { background:#4b0082; padding:6px 12px; position:sticky; top:0; z-index:100; box-shadow:0 2px 16px rgba(0,0,0,0.18); }
   nav { max-width:960px; margin:0 auto; display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center; }
   nav a { color:rgba(255,255,255,0.85); text-decoration:none; font-weight:500; font-size:13px; padding:5px 10px; border-radius:8px; transition:background 0.15s, color 0.15s; white-space:nowrap; }
   nav a:hover { background:rgba(255,255,255,0.12); color:#fff; }
@@ -60,6 +61,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .whatsapp-float:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.6); animation:none; }
   .whatsapp-float svg { width:32px; height:32px; fill:#fff; display:block; }
   @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45);} 50%{box-shadow:0 4px 32px rgba(37,211,102,0.75);} }
+  .cat-sub{text-align:center;color:#4a4a68;font-size:15px;margin:0 16px 14px}
+  .cat-search-wrap{max-width:440px;margin:0 auto 8px;padding:0 16px}
+  #colorSearch{width:100%;padding:11px 14px;border:1.5px solid #d5cde6;border-radius:12px;font-size:15px;box-sizing:border-box;outline:none}
+  .card{display:flex;flex-direction:column;justify-content:space-between}
+  .card-link{text-decoration:none;color:inherit;display:block}
+  .wa-card-btn{display:block;margin-top:10px;padding:9px 10px;background:#25D366;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:14px}
+  .nav{margin:30px auto 110px auto}
 </style>
 
 <script type="application/ld+json">
@@ -68,7 +76,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@type": "ItemList",
   "name": "Краски Viktoria 10-QR для одежды и ткани",
   "url": "https://viktoria-az.store/ru/catalog",
-  "numberOfItems": 62
+  "numberOfItems": 60
 }
 </script>
   <meta property="og:image" content="https://viktoria-az.store/images/og-kataloq.png" />
@@ -100,12 +108,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a href="/ru/tseny/">Цены</a>
     <a href="/ru/instrukciya/">Инструкция</a>
     <a href="https://wa.me/994554828424">WhatsApp</a>
-    <a href="/catalog">AZ</a>
-    <a href="/en/catalog/">EN</a>
   </nav>
 </header>
 
 <h1>Каталог красок Viktoria 10-QR</h1>
+<p class="cat-sub">59 цветов + 1 фиксатор · <strong>5 AZN</strong> · Мин. заказ: <strong>2 шт.</strong> · От 5 шт. доставка бесплатная</p>
+<div class="cat-search-wrap"><input id="colorSearch" type="search" placeholder="Поиск цвета (например: чёрный, синий, марсала, фиксатор)..." aria-label="Поиск цвета"></div>
 <div class="grid" id="colorGrid"></div>
 
 <script>
@@ -173,26 +181,21 @@ const colors = [
 ];
 
 const grid = document.getElementById("colorGrid");
-colors.forEach((c, i) => {
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const img = document.createElement("img");
-  img.src = `/images/${c.file}`;
-  img.alt = c.color;
-  img.loading = i < 8 ? "eager" : "lazy";
-  img.decoding = "async";
-  img.width = 300;
-  img.height = 300;
-  img.onclick = () => window.location.href = c.link || "/ru/catalog";
-
-  const p = document.createElement("p");
-  p.className = "price";
-  p.textContent = `${c.color} – 5 AZN`;
-
-  card.appendChild(img);
-  card.appendChild(p);
-  grid.appendChild(card);
+function renderColors(arr) {
+  grid.innerHTML = "";
+  arr.forEach((c, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const href = c.link || "/ru/catalog";
+    const msg = encodeURIComponent(`Здравствуйте, хочу заказать краску Viktoria ${c.color} (5 AZN, мин. 2 шт.).`);
+    card.innerHTML = `<a class="card-link" href="${href}"><img src="/images/${c.file}" alt="Краска Viktoria ${c.color}" loading="${i < 8 ? "eager" : "lazy"}" decoding="async" width="300" height="300"><p class="price">${c.color} – 5 AZN</p></a><a class="wa-card-btn" href="https://wa.me/994554828424?text=${msg}" target="_blank" rel="noopener noreferrer">Заказать в WhatsApp</a>`;
+    grid.appendChild(card);
+  });
+}
+renderColors(colors);
+document.getElementById("colorSearch").addEventListener("input", function(e) {
+  const q = e.target.value.trim().toLowerCase();
+  renderColors(q ? colors.filter(c => c.color.toLowerCase().includes(q)) : colors);
 });
 
 (function(){
@@ -202,7 +205,7 @@ colors.forEach((c, i) => {
     "@context": "https://schema.org",
     "@type": "ProductGroup",
     "name": "Краска Viktoria 10-QR для одежды и ткани",
-    "description": "Краска Viktoria серии 10-QR высокого качества. 62 варианта цвета.",
+    "description": "Краска Viktoria серии 10-QR высокого качества. 59 цветов и 1 фиксатор цвета.",
     "brand": { "@type": "Brand", "name": "Viktoria" },
     "url": baseUrl,
     "variesBy": ["color"],
