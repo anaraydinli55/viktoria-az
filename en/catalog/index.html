@@ -33,6 +33,15 @@
   @keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.45)}50%{box-shadow:0 4px 32px rgba(37,211,102,.75)}}
   .all-colors{display:block;max-width:1000px;margin:24px auto;padding:0 16px;font-size:15px;line-height:1.5;text-align:left}
   .all-colors summary{cursor:pointer;font-weight:600;padding:8px 0}.all-colors ul{columns:2 240px;list-style:none;padding:0;margin:8px 0 0}.all-colors li{margin:5px 0}.all-colors a{color:inherit}
+  .cat-sub{text-align:center;color:#4a4a68;font-size:15px;margin:0 16px 14px}
+  .cat-search-wrap{max-width:440px;margin:0 auto 8px;padding:0 16px}
+  #colorSearch{width:100%;padding:11px 14px;border:1.5px solid #d5cde6;border-radius:12px;font-size:15px;box-sizing:border-box;outline:none}
+  #colorSearch:focus{border-color:#4b0082}
+  .card{display:flex;flex-direction:column;justify-content:space-between}
+  .card-link{text-decoration:none;color:inherit;display:block}
+  .wa-card-btn{display:block;margin-top:10px;padding:9px 10px;background:#25D366;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:14px}
+  .wa-card-btn:hover{background:#1ebe5d}
+  .nav{margin:30px auto 110px}
 </style>
   <meta property="og:image" content="https://viktoria-az.store/images/og-kataloq.png" />
   <meta property="og:image:type" content="image/png" />
@@ -42,10 +51,12 @@
 </head><body>
 <a class="whatsapp-float" href="https://wa.me/994554828424?text=Hello%2C%20I%20want%20to%20order%20Viktoria%20fabric%20dye" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 48 48"><path fill="#fff" d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.1 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4zm0 36c-3.1 0-6.1-.8-8.7-2.4l-.6-.4-6.2 1.6 1.7-6-.4-.6C8.8 30.1 8 27.1 8 24 8 15.2 15.2 8 24 8s16 7.2 16 16-7.2 16-16 16zm8.8-11.8c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.5-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.6.7-.9.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.9-.1-.2-1-2.4-1.4-3.3-.4-.9-.7-.7-1-.7h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.1 8 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.3.4-1.1.4-2.1.3-2.3-.2-.2-.5-.3-1-.5z"/></svg></a>
 <div class="lang-switcher"><a href="/catalog">🇦🇿 Azərbaycanca</a><a href="/ru/catalog">🇷🇺 Русский</a><a href="/en/catalog/" class="active">🇬🇧 English</a></div>
-<header><nav><a href="/en/">Home</a><a href="/en/catalog/">Catalog</a><a href="/en/instructions/">Dyeing Guide</a><a href="https://wa.me/994554828424">WhatsApp</a></nav></header>
+<header><nav><a href="/en/">Home</a><a href="/en/catalog/">Catalog</a><a href="/en/1kg-packages/">1 KG</a><a href="/en/prices/">Prices</a><a href="/en/instructions/">Dyeing Guide</a><a href="https://wa.me/994554828424">WhatsApp</a></nav></header>
 <h1>Viktoria 10g Fabric Dyes Catalog</h1>
+<p class="cat-sub">59 colors + 1 fixative · <strong>5 AZN</strong> each · Min. order: <strong>2 items</strong> · Free delivery on 5+ items</p>
+<div class="cat-search-wrap"><input id="colorSearch" type="search" placeholder="Search color (e.g. black, blue, marsala, fixative)..." aria-label="Search color"></div>
 <div class="grid" id="colorGrid"></div>
-<section class="all-colors"><details><summary>All Colors (60)</summary><ul id="allColorsList"></ul></details></section>
+<section class="all-colors"><details><summary>All Products (59 Colors + 1 Fixative)</summary><ul id="allColorsList"></ul></details></section>
 <script>
 const colors = [
   {file:"1-pembe.webp",         color:"Pink",             link:"/en/viktoria-pink-fabric-dye/"},
@@ -110,13 +121,18 @@ const colors = [
   {file:"62-fiske.webp",        color:"Color Fixative",   link:"/en/viktoria-color-fixative/"}
 ];
 const grid=document.getElementById("colorGrid"), list=document.getElementById("allColorsList");
-colors.forEach((c,i)=>{
-  const card=document.createElement("div");card.className="card";
-  const img=document.createElement("img");img.src="/images/"+c.file;img.alt=c.color;img.loading=i<8?"eager":"lazy";img.decoding="async";img.width=300;img.height=300;img.onclick=()=>window.location.href=c.link;
-  const p=document.createElement("p");p.className="price";p.textContent=c.color+" – 5 AZN";
-  card.appendChild(img);card.appendChild(p);grid.appendChild(card);
-  const li=document.createElement("li");li.innerHTML='<a href="'+c.link+'">Viktoria '+c.color+' fabric dye</a> — 5 AZN';list.appendChild(li);
-});
+colors.forEach(c=>{const li=document.createElement("li");li.innerHTML='<a href="'+c.link+'">Viktoria '+c.color+' fabric dye</a> — 5 AZN';list.appendChild(li);});
+function renderColors(arr){
+  grid.innerHTML="";
+  arr.forEach((c,i)=>{
+    const card=document.createElement("div");card.className="card";
+    const msg=encodeURIComponent(`Hello, I want to order Viktoria ${c.color} (5 AZN, min. 2 items).`);
+    card.innerHTML=`<a class="card-link" href="${c.link}"><img src="/images/${c.file}" alt="Viktoria ${c.color} fabric dye" loading="${i<8?"eager":"lazy"}" decoding="async" width="300" height="300"><p class="price">${c.color} – 5 AZN</p></a><a class="wa-card-btn" href="https://wa.me/994554828424?text=${msg}" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a>`;
+    grid.appendChild(card);
+  });
+}
+renderColors(colors);
+document.getElementById("colorSearch").addEventListener("input",function(e){const q=e.target.value.trim().toLowerCase();renderColors(q?colors.filter(c=>c.color.toLowerCase().includes(q)):colors);});
 </script>
 <div class="nav"><a href="/en/1kg-packages/">◀ Back</a><a href="/en/">🏠 Home</a><a href="/en/before-after/">Next ▶</a></div>
 <audio id="bgMusic" loop preload="auto"><source src="/music/musiqi.mpeg" type="audio/mpeg"></audio>

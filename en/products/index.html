@@ -16,7 +16,7 @@
   nav a:hover{background:rgba(255,255,255,.15);color:#fff}
   h1{text-align:center;padding:30px 16px 5px;margin-bottom:0;font-size:clamp(20px,5vw,28px);color:#e8d0ff}
   .subtitle{text-align:center;color:rgba(232,208,255,.75);font-size:clamp(13px,3.5vw,15px);margin:5px 0 25px;padding:0 16px;font-weight:500}
-  .container{max-width:1100px;margin:auto;padding:10px 20px 80px}
+  .container{max-width:1100px;margin:auto;padding:10px 20px 120px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
   .btn{display:flex;justify-content:center;align-items:center;height:60px;padding:5px 10px;border-radius:14px;text-decoration:none;font-weight:700;transition:transform .25s,filter .2s,box-shadow .25s;font-size:13px;text-align:center;border:1px solid rgba(255,255,255,.12);line-height:1.2;box-shadow:0 4px 10px rgba(0,0,0,.15)}
   .btn:hover{transform:translateY(-5px) scale(1.05);filter:brightness(1.2);box-shadow:0 12px 24px rgba(0,0,0,.45)}
@@ -24,6 +24,7 @@
   .whatsapp-float svg{width:35px;height:35px;fill:#fff}
   @keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
   @media(max-width:480px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}.btn{font-size:11px;height:55px;border-radius:10px}}
+.lang-switcher{display:flex;justify-content:center;gap:10px;padding:6px 16px;background:#3a0068}.lang-switcher a{color:#ccc;text-decoration:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.3)}.lang-switcher a.active{background:#fff;color:#4b0082}
 </style>
   <meta property="og:image" content="https://viktoria-az.store/images/og-kataloq.png" />
   <meta property="og:image:type" content="image/png" />
@@ -32,9 +33,10 @@
   <meta name="twitter:image" content="https://viktoria-az.store/images/og-kataloq.png" />
 </head><body>
 <a href="https://wa.me/994554828424" class="whatsapp-float" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 48 48"><path d="M24 4C13 4 4 13 4 24c0 3.6 1 7 2.7 9.9L4 44l10.4-2.7C17.1 43 20.5 44 24 44c11 0 20-9 20-20S35 4 24 4zm0 36c-3.1 0-6.1-.8-8.7-2.4l-.6-.4-6.2 1.6 1.7-6-.4-.6C8.8 30.1 8 27.1 8 24 8 15.2 15.2 8 24 8s16 7.2 16 16-7.2 16-16 16zm8.8-11.8c-.5-.2-2.8-1.4-3.2-1.5-.4-.2-.7-.2-1 .2-.3.5-1.2 1.5-1.5 1.9-.3.3-.5.4-1 .1-.5-.2-2-.7-3.8-2.3-1.4-1.2-2.3-2.8-2.6-3.2-.3-.5 0-.7.2-1 .2-.2.5-.6.7-.9.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.9-.1-.2-1-2.4-1.4-3.3-.4-.9-.7-.7-1-.7h-.9c-.3 0-.8.1-1.2.6-.4.5-1.6 1.6-1.6 3.8s1.7 4.4 1.9 4.7c.2.3 3.3 5.1 8 7.1 1.1.5 2 .8 2.7 1 1.1.3 2.2.3 3 .2.9-.1 2.8-1.1 3.2-2.3.4-1.1.4-2.1.3-2.3-.2-.2-.5-.3-1-.5z"/></svg></a>
-<header><nav><a href="/en/">Home</a><a href="/en/catalog/">Catalog</a><a href="/en/instructions/">Instructions</a><a href="https://wa.me/994554828424">WhatsApp</a><a href="/products">🇦🇿 AZ</a><a href="/ru/products">🇷🇺 RU</a></nav></header>
+<div class="lang-switcher"><a href="/products">🇦🇿 Azərbaycanca</a><a href="/ru/products">🇷🇺 Русский</a><a href="/en/products/" class="active">🇬🇧 English</a></div>
+<header><nav><a href="/en/">Home</a><a href="/en/catalog/">Catalog</a><a href="/en/1kg-packages/">1 KG</a><a href="/en/prices/">Prices</a><a href="/en/instructions/">Instructions</a><a href="https://wa.me/994554828424">WhatsApp</a></nav></header>
 <h1>Viktoria — Color Catalog</h1>
-<div class="subtitle">Click on any color below to view its page and order</div>
+<div class="subtitle">5 AZN each · Min. order: 2 items · Free delivery on 5+ items (click any shade for details)</div>
 <div class="container"><div class="grid" id="grid"></div></div>
 <script>
 const products=[
@@ -42,62 +44,62 @@ const products=[
 ["Dark Blue","viktoria-dark-blue-fabric-dye","linear-gradient(135deg,#002a5c,#004488)","#fff"],
 ["Red","viktoria-red-fabric-dye","linear-gradient(135deg,#cc0000,#ee2200)","#fff"],
 ["Green","viktoria-green-fabric-dye","linear-gradient(135deg,#1a6e00,#28a800)","#fff"],
-["Yellow","viktoria-yellow-fabric-dye","linear-gradient(135deg,#c8a800,#f0d000)","#222"],
+["Yellow","viktoria-yellow-fabric-dye","linear-gradient(135deg,#c8a800,#f0d000)","#111827"],
 ["Dark Sky Blue","viktoria-dark-sky-blue-fabric-dye","linear-gradient(135deg,#00008b,#0000cc)","#cce0ff"],
 ["Brown","viktoria-brown-fabric-dye","linear-gradient(135deg,#5c3317,#8b4513)","#f5dcc8"],
 ["Dark Brown","viktoria-dark-brown-fabric-dye","linear-gradient(135deg,#2e1007,#4a2210)","#d4aa88"],
-["Pink","viktoria-pink-fabric-dye","linear-gradient(135deg,#e05580,#ff7faa)","#fff"],
-["Sky Blue","viktoria-sky-blue-fabric-dye","linear-gradient(135deg,#3a90d0,#70bce8)","#fff"],
+["Pink","viktoria-pink-fabric-dye","linear-gradient(135deg,#e05580,#ff7faa)","#111827"],
+["Sky Blue","viktoria-sky-blue-fabric-dye","linear-gradient(135deg,#3a90d0,#70bce8)","#111827"],
 ["Medium Brown","viktoria-medium-brown-fabric-dye","linear-gradient(135deg,#7b4a28,#a0622d)","#f5dcc8"],
-["Light Blue","viktoria-light-blue-fabric-dye","linear-gradient(135deg,#4a82b8,#7ab0da)","#fff"],
+["Light Blue","viktoria-light-blue-fabric-dye","linear-gradient(135deg,#4a82b8,#7ab0da)","#111827"],
 ["Medium Sky Blue","viktoria-medium-sky-blue-fabric-dye","linear-gradient(135deg,#1055a0,#2272cc)","#fff"],
-["Dusty Rose","viktoria-dusty-rose-fabric-dye","linear-gradient(135deg,#c28880,#d8a898)","#3a1000"],
-["Beige","viktoria-beige-fabric-dye","linear-gradient(135deg,#c4a070,#d8b888)","#3a2800"],
+["Dusty Rose","viktoria-dusty-rose-fabric-dye","linear-gradient(135deg,#c28880,#d8a898)","#111827"],
+["Beige","viktoria-beige-fabric-dye","linear-gradient(135deg,#c4a070,#d8b888)","#111827"],
 ["Dark Gray","viktoria-dark-gray-fabric-dye","linear-gradient(135deg,#3a3a3a,#5a5a5a)","#e0e0e0"],
 ["Khaki","viktoria-khaki-fabric-dye","linear-gradient(135deg,#4b5320,#6b7e3d)","#fff"],
-["Light Purple","viktoria-light-purple-fabric-dye","linear-gradient(135deg,#8855bb,#aa77dd)","#fff"],
+["Light Purple","viktoria-light-purple-fabric-dye","linear-gradient(135deg,#8855bb,#aa77dd)","#111827"],
 ["Burgundy","viktoria-burgundy-fabric-dye","linear-gradient(135deg,#880044,#aa0066)","#ffd0e8"],
 ["Burnt Brown","viktoria-burnt-brown-fabric-dye","linear-gradient(135deg,#3d1a1a,#5c2626)","#fff"],
-["Orange","viktoria-orange-fabric-dye","linear-gradient(135deg,#c84400,#f06820)","#fff"],
+["Orange","viktoria-orange-fabric-dye","linear-gradient(135deg,#c84400,#f06820)","#111827"],
 ["Claret","viktoria-claret-fabric-dye","linear-gradient(135deg,#7a1010,#aa2020)","#ffd0c0"],
-["Melon","viktoria-melon-fabric-dye","linear-gradient(135deg,#b06030,#d08040)","#fff"],
-["Ice Blue","viktoria-ice-blue-fabric-dye","linear-gradient(135deg,#88c8e8,#b8dff0)","#002244"],
-["Peach","viktoria-peach-fabric-dye","linear-gradient(135deg,#f0907a,#f8b8a8)","#3a1000"],
+["Melon","viktoria-melon-fabric-dye","linear-gradient(135deg,#b06030,#d08040)","#111827"],
+["Ice Blue","viktoria-ice-blue-fabric-dye","linear-gradient(135deg,#88c8e8,#b8dff0)","#111827"],
+["Peach","viktoria-peach-fabric-dye","linear-gradient(135deg,#f0907a,#f8b8a8)","#111827"],
 ["Dark Pink","viktoria-dark-pink-fabric-dye","linear-gradient(135deg,#b0006a,#d80088)","#fff"],
 ["Scarlet Red","viktoria-scarlet-red-fabric-dye","linear-gradient(135deg,#cc0000,#ff2222)","#fff"],
 ["Hot Pink","viktoria-hot-pink-fabric-dye","linear-gradient(135deg,#ee0077,#ff44bb)","#fff"],
 ["Pomegranate","viktoria-pomegranate-fabric-dye","linear-gradient(135deg,#cc2200,#ee4410)","#fff"],
 ["Dark Red","viktoria-dark-red-fabric-dye","linear-gradient(135deg,#6a0000,#990000)","#ffc0c0"],
 ["Cherry Red","viktoria-cherry-red-fabric-dye","linear-gradient(135deg,#35001a,#580030)","#e8a0c0"],
-["Light Beige","viktoria-light-beige-fabric-dye","linear-gradient(135deg,#dbc8a8,#ecdcc0)","#3a2800"],
+["Light Beige","viktoria-light-beige-fabric-dye","linear-gradient(135deg,#dbc8a8,#ecdcc0)","#111827"],
 ["Tobacco","viktoria-tobacco-fabric-dye","linear-gradient(135deg,#6e5030,#907048)","#ffe8c0"],
 ["Dark Purple","viktoria-dark-purple-fabric-dye","linear-gradient(135deg,#4b0082,#6800b8)","#e8c8ff"],
-["Lavender","viktoria-lilac-fabric-dye","linear-gradient(135deg,#9b59b6,#c080d8)","#fff"],
-["Light Gray","viktoria-light-gray-fabric-dye","linear-gradient(135deg,#999,#bbb)","#1a1a1a"],
-["Teal","viktoria-teal-fabric-dye","linear-gradient(135deg,#008B8B,#00CED1)","#fff"],
+["Lavender","viktoria-lilac-fabric-dye","linear-gradient(135deg,#9b59b6,#c080d8)","#111827"],
+["Light Gray","viktoria-light-gray-fabric-dye","linear-gradient(135deg,#999,#bbb)","#111827"],
+["Teal","viktoria-teal-fabric-dye","linear-gradient(135deg,#008B8B,#00CED1)","#111827"],
 ["Marsala","viktoria-marsala-fabric-dye","linear-gradient(135deg,#6e0e2e,#96183e)","#ffd0d8"],
-["Light Lime","viktoria-light-lime-fabric-dye","linear-gradient(135deg,#78B648,#9AD26A)","#304D1A"],
-["Deep Petrol","viktoria-deep-petrol-fabric-dye","linear-gradient(135deg,#7A7C20,#969929)","#F5F5DC"],
-["Canary Yellow","viktoria-canary-yellow-fabric-dye","linear-gradient(135deg,#c8c000,#f0e800)","#222"],
-["Tangerine","viktoria-tangerine-fabric-dye","linear-gradient(135deg,#d05000,#f07820)","#fff"],
+["Light Lime","viktoria-light-lime-fabric-dye","linear-gradient(135deg,#78B648,#9AD26A)","#111827"],
+["Deep Petrol","viktoria-deep-petrol-fabric-dye","linear-gradient(135deg,#7A7C20,#969929)","#111827"],
+["Canary Yellow","viktoria-canary-yellow-fabric-dye","linear-gradient(135deg,#c8c000,#f0e800)","#111827"],
+["Tangerine","viktoria-tangerine-fabric-dye","linear-gradient(135deg,#d05000,#f07820)","#111827"],
 ["Emerald Green","viktoria-emerald-green-fabric-dye","linear-gradient(135deg,#007A5E,#00A370)","#E0FFF4"],
-["Petrol Blue","viktoria-petrol-fabric-dye","linear-gradient(135deg,#4A8C8E,#62A4A6)","#D0F0F2"],
+["Petrol Blue","viktoria-petrol-fabric-dye","linear-gradient(135deg,#4A8C8E,#62A4A6)","#111827"],
 ["Olive Green","viktoria-olive-fabric-dye","linear-gradient(135deg,#4a4a1e,#686830)","#e8e8a0"],
 ["Indigo","viktoria-indigo-fabric-dye","linear-gradient(135deg,#1e1870,#2e2898)","#c0c8ff"],
 ["Blue Violet","viktoria-blue-violet-fabric-dye","linear-gradient(135deg,#3c2272,#5830a0)","#e0d0ff"],
 ["Dark Marsala","viktoria-dark-marsala-fabric-dye","linear-gradient(135deg,#3a0018,#580028)","#f0a0c0"],
 ["Dark Lavender","viktoria-dark-lavender-fabric-dye","linear-gradient(135deg,#5800a0,#7800d0)","#f0d0ff"],
 ["Purple","viktoria-purple-fabric-dye","linear-gradient(135deg,#6600cc,#8822ee)","#f0d8ff"],
-["Golden Yellow","viktoria-golden-yellow-fabric-dye","linear-gradient(135deg,#d4a000,#f0c000)","#222"],
-["Dark Yellow","viktoria-dark-yellow-fabric-dye","linear-gradient(135deg,#c4a000,#e0bc00)","#222"],
+["Golden Yellow","viktoria-golden-yellow-fabric-dye","linear-gradient(135deg,#d4a000,#f0c000)","#111827"],
+["Dark Yellow","viktoria-dark-yellow-fabric-dye","linear-gradient(135deg,#c4a000,#e0bc00)","#111827"],
 ["Denim Blue","viktoria-denim-blue-fabric-dye","linear-gradient(135deg,#14325a,#204878)","#c0d8f8"],
 ["Medium Blue","viktoria-medium-blue-fabric-dye","linear-gradient(135deg,#1868a0,#2888c0)","#fff"],
-["Turquoise","viktoria-turquoise-fabric-dye","linear-gradient(135deg,#00a8a8,#00d4d4)","#003838"],
+["Turquoise","viktoria-turquoise-fabric-dye","linear-gradient(135deg,#00a8a8,#00d4d4)","#111827"],
 ["Dark Beige","viktoria-dark-beige-fabric-dye","linear-gradient(135deg,#887050,#a89070)","#fff8e8"],
-["Light Brown","viktoria-light-brown-fabric-dye","linear-gradient(135deg,#b87840,#d0985a)","#fff"],
+["Light Brown","viktoria-light-brown-fabric-dye","linear-gradient(135deg,#b87840,#d0985a)","#111827"],
 ["Dark Green","viktoria-dark-green-fabric-dye","linear-gradient(135deg,#003300,#005500)","#a0f0a0"],
-["Dark Lime","viktoria-dark-lime-fabric-dye","linear-gradient(135deg,#50a040,#70c058)","#fff"],
-["Color Fixative","viktoria-color-fixative","linear-gradient(135deg,#f0f0f0,#ffffff)","#444"]
+["Dark Lime","viktoria-dark-lime-fabric-dye","linear-gradient(135deg,#50a040,#70c058)","#111827"],
+["Color Fixative","viktoria-color-fixative","linear-gradient(135deg,#f0f0f0,#ffffff)","#111827"]
 ];
 const g=document.getElementById("grid");
 products.forEach(p=>{const a=document.createElement("a");a.className="btn";a.href="/en/"+p[1]+"/";a.textContent=p[0];a.style.background=p[2];a.style.color=p[3];g.appendChild(a);});
