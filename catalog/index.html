@@ -65,6 +65,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .whatsapp-float:hover { transform:scale(1.1); box-shadow:0 6px 28px rgba(37,211,102,0.6); animation:none; }
   .whatsapp-float svg { width:32px; height:32px; fill:#fff; display:block; }
   @keyframes waPulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45);} 50%{box-shadow:0 4px 32px rgba(37,211,102,0.75);} }
+  .cat-sub { text-align:center; color:#4a4a68; font-size:15px; margin:0 16px 14px; }
+  .cat-search-wrap { max-width:440px; margin:0 auto 8px; padding:0 16px; }
+  #colorSearch { width:100%; padding:11px 14px; border:1.5px solid #d5cde6; border-radius:12px; font-size:15px; box-sizing:border-box; outline:none; }
+  #colorSearch:focus { border-color:#4b0082; }
+  .card { display:flex; flex-direction:column; justify-content:space-between; }
+  .card-link { text-decoration:none; color:inherit; display:block; }
+  .wa-card-btn { display:block; margin-top:10px; padding:9px 10px; background:#25D366; color:#fff; text-decoration:none; border-radius:10px; font-weight:700; font-size:14px; }
+  .wa-card-btn:hover { background:#1ebe5d; }
+  .nav { margin:30px auto 110px auto; }
 </style>
 
 <script type="application/ld+json">
@@ -73,7 +82,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@type": "ItemList",
   "name": "Viktoria 10-QR Parça Boyaları",
   "url": "https://viktoria-az.store/catalog",
-  "numberOfItems": 62,
+  "numberOfItems": 60,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -143,10 +152,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </header>
 
 <h1>Viktoria 10-QR Boyalar Kataloqu</h1>
+<p class="cat-sub">59 rəng + 1 sabitləyici · 1 paket <strong>5 AZN</strong> · Min. sifariş: <strong>2 ədəd</strong> · 5+ ədədə pulsuz çatdırılma</p>
+<div class="cat-search-wrap"><input id="colorSearch" type="search" placeholder="Rəng axtar (məs: qara, göy, marsala, sabitləyici)..." aria-label="Rəng axtar"></div>
 <div class="grid" id="colorGrid"></div>
   <section class="all-colors" id="all-colors">
     <details>
-      <summary>Bütün rənglər (60)</summary>
+      <summary>Bütün məhsullar (59 rəng + 1 sabitləyici)</summary>
       <ul>
       <li><a href="/viktoria-cehrayi-paltar-boyasi">Viktoria Çəhrayı paltar boyası</a> — 5 AZN</li>
       <li><a href="/viktoria-yemis-rengi-paltar-boyasi">Viktoria Yemiş Rəngi paltar boyası</a> — 5 AZN</li>
@@ -195,7 +206,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <li><a href="/viktoria-zumrud-paltar-boyasi">Viktoria Zümrüd paltar boyası</a> — 5 AZN</li>
       <li><a href="/viktoria-petrol-paltar-boyasi">Viktoria Petrol paltar boyası</a> — 5 AZN</li>
       <li><a href="/viktoria-zeytuni-paltar-boyasi">Viktoria Zeytuni paltar boyası</a> — 5 AZN</li>
-      <li><a href="/viktoria-civit-mavi-paltar-boyasi">Viktoria Saksonya paltar boyası</a> — 5 AZN</li>
+      <li><a href="/viktoria-buz-mavisi-paltar-boyasi">Viktoria Buz Mavisi paltar boyası</a> — 5 AZN</li>
       <li><a href="/viktoria-civit-mavi-paltar-boyasi">Viktoria İndiqo paltar boyası</a> — 5 AZN</li>
       <li><a href="/viktoria-mor-goy-paltar-boyasi">Viktoria Göy Bənövşəyi paltar boyası</a> — 5 AZN</li>
       <li><a href="/viktoria-tund-goy-paltar-boyasi">Viktoria Tünd Göy paltar boyası</a> — 5 AZN</li>
@@ -261,7 +272,7 @@ const colors = [
   {file:"45-zumrut.webp",       color:"Zümrüd",          link:"/viktoria-zumrud-paltar-boyasi"},
   {file:"46-petrol.webp",       color:"Petrol",          link:"/viktoria-petrol-paltar-boyasi"},
   {file:"47-zeytini.webp",      color:"Zeytuni",         link:"/viktoria-zeytuni-paltar-boyasi"},
-  {file:"48-saksonya.webp",     color:"Saksonya",        link:"/viktoria-civit-mavi-paltar-boyasi"},
+  {file:"48-buz-mavisi.webp",   color:"Buz Mavisi",      link:"/viktoria-buz-mavisi-paltar-boyasi"},
   {file:"49-civit-mavi.webp",   color:"İndiqo",          link:"/viktoria-civit-mavi-paltar-boyasi"},
   {file:"50-m-lacivert.webp",   color:"Göy Bənövşəyi",   link:"/viktoria-mor-goy-paltar-boyasi"},
   {file:"51-lacivert-koyu.webp",color:"Tünd Göy",        link:"/viktoria-tund-goy-paltar-boyasi"},
@@ -277,26 +288,21 @@ const colors = [
 ];
 
 const grid = document.getElementById("colorGrid");
-colors.forEach((c, i) => {
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const img = document.createElement("img");
-  img.src = `images/${c.file}`;
-  img.alt = c.color;
-  img.loading = i < 8 ? "eager" : "lazy";
-  img.decoding = "async";
-  img.width = 300;
-  img.height = 300;
-  img.onclick = () => window.location.href = c.link || "/boyama-qaydalari.html";
-
-  const p = document.createElement("p");
-  p.className = "price";
-  p.textContent = `${c.color} – 5 AZN`;
-
-  card.appendChild(img);
-  card.appendChild(p);
-  grid.appendChild(card);
+function renderColors(list) {
+  grid.innerHTML = "";
+  list.forEach((c, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const href = c.link || "/boyama-qaydalari.html";
+    const msg = encodeURIComponent(`Salam, Viktoria ${c.color} (5 AZN) sifariş etmək istəyirəm (min. 2 ədəd).`);
+    card.innerHTML = `<a class="card-link" href="${href}"><img src="images/${c.file}" alt="Viktoria ${c.color} paltar boyası" loading="${i < 8 ? "eager" : "lazy"}" decoding="async" width="300" height="300"><p class="price">${c.color} – 5 AZN</p></a><a class="wa-card-btn" href="https://wa.me/994554828424?text=${msg}" target="_blank" rel="noopener noreferrer">WhatsApp ilə sifariş</a>`;
+    grid.appendChild(card);
+  });
+}
+renderColors(colors);
+document.getElementById("colorSearch").addEventListener("input", function(e) {
+  const q = e.target.value.trim().toLowerCase();
+  renderColors(q ? colors.filter(c => c.color.toLowerCase().includes(q)) : colors);
 });
 
 (function(){
@@ -306,7 +312,7 @@ colors.forEach((c, i) => {
     "@context": "https://schema.org",
     "@type": "ProductGroup",
     "name": "Viktoria 10-QR Parça Boyası",
-    "description": "Viktoria 10-QR seriyalı yüksək keyfiyyətli parça boyası. 62 fərqli rəng seçimi mövcuddur.",
+    "description": "Viktoria 10-QR seriyalı yüksək keyfiyyətli parça boyası. 59 rəng və 1 sabitləyici mövcuddur.",
     "brand": { "@type": "Brand", "name": "Viktoria" },
     "url": baseUrl,
     "variesBy": ["color"],
