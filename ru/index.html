@@ -755,6 +755,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       }
     }
   </style>
+<style id="hero-heading-css">.hero-heading{font-family:"Lora",Georgia,serif;font-size:clamp(30px,5.5vw,56px);font-weight:700;color:#4b0082;line-height:1.15;margin:0 0 12px;text-align:center}</style>
 </head>
 <body>
 
@@ -802,33 +803,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <main>
         <section class="container hero">
             <div>
-                <h1 class="visually-hidden">Viktoria Краска для одежды</h1>
-                <div class="hero-title" aria-hidden="true">
-                    <svg viewBox="0 0 1000 140" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <style>
-                                .svg-text {
-                                    font-family: 'Lora', serif;
-                                    font-size: 72px;
-                                    font-weight: 700;
-                                    fill: none;
-                                    stroke: #4b0082;
-                                    stroke-width: 3px;
-                                    stroke-dasharray: 3000;
-                                    stroke-dashoffset: 3000;
-                                    animation: drawText 5s ease-in-out infinite;
-                                }
-                                @keyframes drawText {
-                                    0%   { stroke-dashoffset: 3000; }
-                                    50%  { stroke-dashoffset: 0; }
-                                    100% { stroke-dashoffset: 3000; }
-                                }
-                            </style>
-                        </defs>
-                        <text class="svg-text" x="50%" y="62" text-anchor="middle">Viktoria</text>
-                        <text class="svg-text" x="50%" y="128" text-anchor="middle">Краска для одежды</text>
-                    </svg>
-                </div>
+                <h1 class="hero-heading">Viktoria Краска для одежды</h1>
                 <p><strong class="color-change">Самый широкий выбор цветов в Азербайджане</strong></p>
                 <p class="features">
                     60 <span class="marker">разных</span> цветов •
@@ -1158,5 +1133,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         })();
     </script>
 
+<script>document.querySelectorAll('details').forEach(function(d){var s=d.querySelector('summary');if(!s)return;function f(){s.setAttribute('aria-expanded',d.open?'true':'false');}f();d.addEventListener('toggle',f);});</script>
 </body>
 </html>
