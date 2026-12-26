@@ -20,6 +20,16 @@
       "source": "/qara-paltar-boyasi-viktoria.html",
       "destination": "/qara-paltar-boyasi-viktoria",
       "permanent": true
+    },
+    {
+      "source": "/iade-politikasi.html",
+      "destination": "/iade-politikasi/",
+      "permanent": true
+    },
+    {
+      "source": "/bloq1-en.html",
+      "destination": "/bloq1-en/",
+      "permanent": true
     }
   ],
   "headers": [
