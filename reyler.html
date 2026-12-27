@@ -450,7 +450,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       const stars = document.querySelectorAll('.review-card .star-display');
       let total = 0, count = 0;
       stars.forEach(el => {
-        const filled = (el.textContent.match(/★/g) || []).length;
+        const filled = ((el.innerHTML.replace(/<span[^>]*empty[^>]*>.*?<\/span>/gi, '').match(/★/g) || []).length);
         total += filled; count++;
       });
       if (!count) return;
